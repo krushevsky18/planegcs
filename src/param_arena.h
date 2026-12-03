@@ -192,6 +192,8 @@ private:
         blocks_.push_back(b);
     }
 
+    // Newer cppcheck (runner image) asks for static; kept a member like its siblings.
+    // cppcheck-suppress functionStatic
     void commit(Block& b, std::size_t needed) {
         std::size_t target = ((needed + kCommitStep - 1) / kCommitStep) * kCommitStep;
         if (target > b.slots * sizeof(double)) {
