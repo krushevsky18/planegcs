@@ -17,7 +17,7 @@ repos:
     hooks:
       - id: cppcheck
         name: cppcheck (wrapper code)
-        entry: cppcheck --enable=warning,style,performance,portability --std=c++20 --suppress=missingIncludeSystem --suppress=*:*/planegcs/* -I src -I src/planegcs -I src/planegcs/shims --error-exitcode=1
+        entry: cppcheck --inline-suppr --enable=warning,style,performance,portability --std=c++20 --suppress=missingIncludeSystem --suppress=*:*/planegcs/* -I src -I src/planegcs -I src/planegcs/shims --error-exitcode=1
         language: system
         files: ^src/(wrapper\.h|bindings\.cpp)$
         types_or: [c, c++]

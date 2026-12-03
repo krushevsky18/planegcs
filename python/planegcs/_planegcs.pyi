@@ -44,49 +44,6 @@ __all__: list[str] = [
     "SuccessfulSolutionInvalid",
 ]
 
-class SolveStatus:
-    """
-    Members:
-
-      Success
-
-      Converged
-
-      Failed
-
-      SuccessfulSolutionInvalid
-    """
-
-    Converged: typing.ClassVar[SolveStatus]
-    Failed: typing.ClassVar[SolveStatus]
-    Success: typing.ClassVar[SolveStatus]
-    SuccessfulSolutionInvalid: typing.ClassVar[SolveStatus]
-    __members__: typing.ClassVar[dict[str, SolveStatus]]
-    @typing.overload
-    def __eq__(self, other: SolveStatus) -> bool: ...
-    @typing.overload
-    def __eq__(self, other: typing.SupportsInt | typing.SupportsIndex) -> bool: ...
-    @typing.overload
-    def __eq__(self, other: typing.Any) -> bool: ...
-    def __getstate__(self) -> int: ...
-    def __hash__(self) -> int: ...
-    def __index__(self) -> int: ...
-    def __init__(self, value: typing.SupportsInt | typing.SupportsIndex) -> None: ...
-    def __int__(self) -> int: ...
-    @typing.overload
-    def __ne__(self, other: SolveStatus) -> bool: ...
-    @typing.overload
-    def __ne__(self, other: typing.SupportsInt | typing.SupportsIndex) -> bool: ...
-    @typing.overload
-    def __ne__(self, other: typing.Any) -> bool: ...
-    def __repr__(self) -> str: ...
-    def __setstate__(self, state: typing.SupportsInt | typing.SupportsIndex) -> None: ...
-    def __str__(self) -> str: ...
-    @property
-    def name(self) -> str: ...
-    @property
-    def value(self) -> int: ...
-
 class Algorithm:
     """
     Members:
@@ -98,10 +55,12 @@ class Algorithm:
       DogLeg
     """
 
-    BFGS: typing.ClassVar[Algorithm]
-    DogLeg: typing.ClassVar[Algorithm]
-    LevenbergMarquardt: typing.ClassVar[Algorithm]
-    __members__: typing.ClassVar[dict[str, Algorithm]]
+    BFGS: typing.ClassVar[Algorithm]  # value = <Algorithm.BFGS: 0>
+    DogLeg: typing.ClassVar[Algorithm]  # value = <Algorithm.DogLeg: 2>
+    LevenbergMarquardt: typing.ClassVar[Algorithm]  # value = <Algorithm.LevenbergMarquardt: 1>
+    __members__: typing.ClassVar[
+        dict[str, Algorithm]
+    ]  # value = {'BFGS': <Algorithm.BFGS: 0>, 'LevenbergMarquardt': <Algorithm.LevenbergMarquardt: 1>, 'DogLeg': <Algorithm.DogLeg: 2>}
     @typing.overload
     def __eq__(self, other: Algorithm) -> bool: ...
     @typing.overload
@@ -138,10 +97,12 @@ class DebugMode:
       IterationLevel
     """
 
-    IterationLevel: typing.ClassVar[DebugMode]
-    Minimal: typing.ClassVar[DebugMode]
-    NoDebug: typing.ClassVar[DebugMode]
-    __members__: typing.ClassVar[dict[str, DebugMode]]
+    IterationLevel: typing.ClassVar[DebugMode]  # value = <DebugMode.IterationLevel: 2>
+    Minimal: typing.ClassVar[DebugMode]  # value = <DebugMode.Minimal: 1>
+    NoDebug: typing.ClassVar[DebugMode]  # value = <DebugMode.NoDebug: 0>
+    __members__: typing.ClassVar[
+        dict[str, DebugMode]
+    ]  # value = {'NoDebug': <DebugMode.NoDebug: 0>, 'Minimal': <DebugMode.Minimal: 1>, 'IterationLevel': <DebugMode.IterationLevel: 2>}
     @typing.overload
     def __eq__(self, other: DebugMode) -> bool: ...
     @typing.overload
@@ -166,6 +127,28 @@ class DebugMode:
     def name(self) -> str: ...
     @property
     def value(self) -> int: ...
+
+class DiagnosisResult:
+    @property
+    def conflicting(self) -> list[int]:
+        """
+        Tags of conflicting (over-constraining) constraints.
+        """
+    @property
+    def dof(self) -> int:
+        """
+        Degrees of freedom. 0 = fully constrained, >0 = under-constrained.
+        """
+    @property
+    def partially_redundant(self) -> list[int]:
+        """
+        Tags of partially redundant constraints.
+        """
+    @property
+    def redundant(self) -> list[int]:
+        """
+        Tags of redundant constraints.
+        """
 
 class InternalAlignmentType:
     """
@@ -208,25 +191,63 @@ class InternalAlignmentType:
       HyperbolaNegativeMinorY
     """
 
-    EllipseFocus2X: typing.ClassVar[InternalAlignmentType]
-    EllipseFocus2Y: typing.ClassVar[InternalAlignmentType]
-    EllipseNegativeMajorX: typing.ClassVar[InternalAlignmentType]
-    EllipseNegativeMajorY: typing.ClassVar[InternalAlignmentType]
-    EllipseNegativeMinorX: typing.ClassVar[InternalAlignmentType]
-    EllipseNegativeMinorY: typing.ClassVar[InternalAlignmentType]
-    EllipsePositiveMajorX: typing.ClassVar[InternalAlignmentType]
-    EllipsePositiveMajorY: typing.ClassVar[InternalAlignmentType]
-    EllipsePositiveMinorX: typing.ClassVar[InternalAlignmentType]
-    EllipsePositiveMinorY: typing.ClassVar[InternalAlignmentType]
-    HyperbolaNegativeMajorX: typing.ClassVar[InternalAlignmentType]
-    HyperbolaNegativeMajorY: typing.ClassVar[InternalAlignmentType]
-    HyperbolaNegativeMinorX: typing.ClassVar[InternalAlignmentType]
-    HyperbolaNegativeMinorY: typing.ClassVar[InternalAlignmentType]
-    HyperbolaPositiveMajorX: typing.ClassVar[InternalAlignmentType]
-    HyperbolaPositiveMajorY: typing.ClassVar[InternalAlignmentType]
-    HyperbolaPositiveMinorX: typing.ClassVar[InternalAlignmentType]
-    HyperbolaPositiveMinorY: typing.ClassVar[InternalAlignmentType]
-    __members__: typing.ClassVar[dict[str, InternalAlignmentType]]
+    EllipseFocus2X: typing.ClassVar[
+        InternalAlignmentType
+    ]  # value = <InternalAlignmentType.EllipseFocus2X: 8>
+    EllipseFocus2Y: typing.ClassVar[
+        InternalAlignmentType
+    ]  # value = <InternalAlignmentType.EllipseFocus2Y: 9>
+    EllipseNegativeMajorX: typing.ClassVar[
+        InternalAlignmentType
+    ]  # value = <InternalAlignmentType.EllipseNegativeMajorX: 2>
+    EllipseNegativeMajorY: typing.ClassVar[
+        InternalAlignmentType
+    ]  # value = <InternalAlignmentType.EllipseNegativeMajorY: 3>
+    EllipseNegativeMinorX: typing.ClassVar[
+        InternalAlignmentType
+    ]  # value = <InternalAlignmentType.EllipseNegativeMinorX: 6>
+    EllipseNegativeMinorY: typing.ClassVar[
+        InternalAlignmentType
+    ]  # value = <InternalAlignmentType.EllipseNegativeMinorY: 7>
+    EllipsePositiveMajorX: typing.ClassVar[
+        InternalAlignmentType
+    ]  # value = <InternalAlignmentType.EllipsePositiveMajorX: 0>
+    EllipsePositiveMajorY: typing.ClassVar[
+        InternalAlignmentType
+    ]  # value = <InternalAlignmentType.EllipsePositiveMajorY: 1>
+    EllipsePositiveMinorX: typing.ClassVar[
+        InternalAlignmentType
+    ]  # value = <InternalAlignmentType.EllipsePositiveMinorX: 4>
+    EllipsePositiveMinorY: typing.ClassVar[
+        InternalAlignmentType
+    ]  # value = <InternalAlignmentType.EllipsePositiveMinorY: 5>
+    HyperbolaNegativeMajorX: typing.ClassVar[
+        InternalAlignmentType
+    ]  # value = <InternalAlignmentType.HyperbolaNegativeMajorX: 12>
+    HyperbolaNegativeMajorY: typing.ClassVar[
+        InternalAlignmentType
+    ]  # value = <InternalAlignmentType.HyperbolaNegativeMajorY: 13>
+    HyperbolaNegativeMinorX: typing.ClassVar[
+        InternalAlignmentType
+    ]  # value = <InternalAlignmentType.HyperbolaNegativeMinorX: 16>
+    HyperbolaNegativeMinorY: typing.ClassVar[
+        InternalAlignmentType
+    ]  # value = <InternalAlignmentType.HyperbolaNegativeMinorY: 17>
+    HyperbolaPositiveMajorX: typing.ClassVar[
+        InternalAlignmentType
+    ]  # value = <InternalAlignmentType.HyperbolaPositiveMajorX: 10>
+    HyperbolaPositiveMajorY: typing.ClassVar[
+        InternalAlignmentType
+    ]  # value = <InternalAlignmentType.HyperbolaPositiveMajorY: 11>
+    HyperbolaPositiveMinorX: typing.ClassVar[
+        InternalAlignmentType
+    ]  # value = <InternalAlignmentType.HyperbolaPositiveMinorX: 14>
+    HyperbolaPositiveMinorY: typing.ClassVar[
+        InternalAlignmentType
+    ]  # value = <InternalAlignmentType.HyperbolaPositiveMinorY: 15>
+    __members__: typing.ClassVar[
+        dict[str, InternalAlignmentType]
+    ]  # value = {'EllipsePositiveMajorX': <InternalAlignmentType.EllipsePositiveMajorX: 0>, 'EllipsePositiveMajorY': <InternalAlignmentType.EllipsePositiveMajorY: 1>, 'EllipseNegativeMajorX': <InternalAlignmentType.EllipseNegativeMajorX: 2>, 'EllipseNegativeMajorY': <InternalAlignmentType.EllipseNegativeMajorY: 3>, 'EllipsePositiveMinorX': <InternalAlignmentType.EllipsePositiveMinorX: 4>, 'EllipsePositiveMinorY': <InternalAlignmentType.EllipsePositiveMinorY: 5>, 'EllipseNegativeMinorX': <InternalAlignmentType.EllipseNegativeMinorX: 6>, 'EllipseNegativeMinorY': <InternalAlignmentType.EllipseNegativeMinorY: 7>, 'EllipseFocus2X': <InternalAlignmentType.EllipseFocus2X: 8>, 'EllipseFocus2Y': <InternalAlignmentType.EllipseFocus2Y: 9>, 'HyperbolaPositiveMajorX': <InternalAlignmentType.HyperbolaPositiveMajorX: 10>, 'HyperbolaPositiveMajorY': <InternalAlignmentType.HyperbolaPositiveMajorY: 11>, 'HyperbolaNegativeMajorX': <InternalAlignmentType.HyperbolaNegativeMajorX: 12>, 'HyperbolaNegativeMajorY': <InternalAlignmentType.HyperbolaNegativeMajorY: 13>, 'HyperbolaPositiveMinorX': <InternalAlignmentType.HyperbolaPositiveMinorX: 14>, 'HyperbolaPositiveMinorY': <InternalAlignmentType.HyperbolaPositiveMinorY: 15>, 'HyperbolaNegativeMinorX': <InternalAlignmentType.HyperbolaNegativeMinorX: 16>, 'HyperbolaNegativeMinorY': <InternalAlignmentType.HyperbolaNegativeMinorY: 17>}
     @typing.overload
     def __eq__(self, other: InternalAlignmentType) -> bool: ...
     @typing.overload
@@ -251,28 +272,6 @@ class InternalAlignmentType:
     def name(self) -> str: ...
     @property
     def value(self) -> int: ...
-
-class DiagnosisResult:
-    @property
-    def conflicting(self) -> list[int]:
-        """
-        Tags of conflicting (over-constraining) constraints.
-        """
-    @property
-    def dof(self) -> int:
-        """
-        Degrees of freedom. 0 = fully constrained, >0 = under-constrained.
-        """
-    @property
-    def partially_redundant(self) -> list[int]:
-        """
-        Tags of partially redundant constraints.
-        """
-    @property
-    def redundant(self) -> list[int]:
-        """
-        Tags of redundant constraints.
-        """
 
 class SketchSolver:
     def __init__(self) -> None: ...
@@ -1348,31 +1347,110 @@ class SketchSolver:
         Constrain two points to have same X.
         """
 
-BFGS: Algorithm
-Converged: SolveStatus
-DogLeg: Algorithm
-EllipseFocus2X: InternalAlignmentType
-EllipseFocus2Y: InternalAlignmentType
-EllipseNegativeMajorX: InternalAlignmentType
-EllipseNegativeMajorY: InternalAlignmentType
-EllipseNegativeMinorX: InternalAlignmentType
-EllipseNegativeMinorY: InternalAlignmentType
-EllipsePositiveMajorX: InternalAlignmentType
-EllipsePositiveMajorY: InternalAlignmentType
-EllipsePositiveMinorX: InternalAlignmentType
-EllipsePositiveMinorY: InternalAlignmentType
-Failed: SolveStatus
-HyperbolaNegativeMajorX: InternalAlignmentType
-HyperbolaNegativeMajorY: InternalAlignmentType
-HyperbolaNegativeMinorX: InternalAlignmentType
-HyperbolaNegativeMinorY: InternalAlignmentType
-HyperbolaPositiveMajorX: InternalAlignmentType
-HyperbolaPositiveMajorY: InternalAlignmentType
-HyperbolaPositiveMinorX: InternalAlignmentType
-HyperbolaPositiveMinorY: InternalAlignmentType
-IterationLevel: DebugMode
-LevenbergMarquardt: Algorithm
-Minimal: DebugMode
-NoDebug: DebugMode
-Success: SolveStatus
-SuccessfulSolutionInvalid: SolveStatus
+class SolveStatus:
+    """
+    Members:
+
+      Success
+
+      Converged
+
+      Failed
+
+      SuccessfulSolutionInvalid
+    """
+
+    Converged: typing.ClassVar[SolveStatus]  # value = <SolveStatus.Converged: 1>
+    Failed: typing.ClassVar[SolveStatus]  # value = <SolveStatus.Failed: 2>
+    Success: typing.ClassVar[SolveStatus]  # value = <SolveStatus.Success: 0>
+    SuccessfulSolutionInvalid: typing.ClassVar[
+        SolveStatus
+    ]  # value = <SolveStatus.SuccessfulSolutionInvalid: 3>
+    __members__: typing.ClassVar[
+        dict[str, SolveStatus]
+    ]  # value = {'Success': <SolveStatus.Success: 0>, 'Converged': <SolveStatus.Converged: 1>, 'Failed': <SolveStatus.Failed: 2>, 'SuccessfulSolutionInvalid': <SolveStatus.SuccessfulSolutionInvalid: 3>}
+    @typing.overload
+    def __eq__(self, other: SolveStatus) -> bool: ...
+    @typing.overload
+    def __eq__(self, other: typing.SupportsInt | typing.SupportsIndex) -> bool: ...
+    @typing.overload
+    def __eq__(self, other: typing.Any) -> bool: ...
+    def __getstate__(self) -> int: ...
+    def __hash__(self) -> int: ...
+    def __index__(self) -> int: ...
+    def __init__(self, value: typing.SupportsInt | typing.SupportsIndex) -> None: ...
+    def __int__(self) -> int: ...
+    @typing.overload
+    def __ne__(self, other: SolveStatus) -> bool: ...
+    @typing.overload
+    def __ne__(self, other: typing.SupportsInt | typing.SupportsIndex) -> bool: ...
+    @typing.overload
+    def __ne__(self, other: typing.Any) -> bool: ...
+    def __repr__(self) -> str: ...
+    def __setstate__(self, state: typing.SupportsInt | typing.SupportsIndex) -> None: ...
+    def __str__(self) -> str: ...
+    @property
+    def name(self) -> str: ...
+    @property
+    def value(self) -> int: ...
+
+BFGS: Algorithm  # value = <Algorithm.BFGS: 0>
+Converged: SolveStatus  # value = <SolveStatus.Converged: 1>
+DogLeg: Algorithm  # value = <Algorithm.DogLeg: 2>
+EllipseFocus2X: InternalAlignmentType  # value = <InternalAlignmentType.EllipseFocus2X: 8>
+EllipseFocus2Y: InternalAlignmentType  # value = <InternalAlignmentType.EllipseFocus2Y: 9>
+EllipseNegativeMajorX: (
+    InternalAlignmentType  # value = <InternalAlignmentType.EllipseNegativeMajorX: 2>
+)
+EllipseNegativeMajorY: (
+    InternalAlignmentType  # value = <InternalAlignmentType.EllipseNegativeMajorY: 3>
+)
+EllipseNegativeMinorX: (
+    InternalAlignmentType  # value = <InternalAlignmentType.EllipseNegativeMinorX: 6>
+)
+EllipseNegativeMinorY: (
+    InternalAlignmentType  # value = <InternalAlignmentType.EllipseNegativeMinorY: 7>
+)
+EllipsePositiveMajorX: (
+    InternalAlignmentType  # value = <InternalAlignmentType.EllipsePositiveMajorX: 0>
+)
+EllipsePositiveMajorY: (
+    InternalAlignmentType  # value = <InternalAlignmentType.EllipsePositiveMajorY: 1>
+)
+EllipsePositiveMinorX: (
+    InternalAlignmentType  # value = <InternalAlignmentType.EllipsePositiveMinorX: 4>
+)
+EllipsePositiveMinorY: (
+    InternalAlignmentType  # value = <InternalAlignmentType.EllipsePositiveMinorY: 5>
+)
+Failed: SolveStatus  # value = <SolveStatus.Failed: 2>
+HyperbolaNegativeMajorX: (
+    InternalAlignmentType  # value = <InternalAlignmentType.HyperbolaNegativeMajorX: 12>
+)
+HyperbolaNegativeMajorY: (
+    InternalAlignmentType  # value = <InternalAlignmentType.HyperbolaNegativeMajorY: 13>
+)
+HyperbolaNegativeMinorX: (
+    InternalAlignmentType  # value = <InternalAlignmentType.HyperbolaNegativeMinorX: 16>
+)
+HyperbolaNegativeMinorY: (
+    InternalAlignmentType  # value = <InternalAlignmentType.HyperbolaNegativeMinorY: 17>
+)
+HyperbolaPositiveMajorX: (
+    InternalAlignmentType  # value = <InternalAlignmentType.HyperbolaPositiveMajorX: 10>
+)
+HyperbolaPositiveMajorY: (
+    InternalAlignmentType  # value = <InternalAlignmentType.HyperbolaPositiveMajorY: 11>
+)
+HyperbolaPositiveMinorX: (
+    InternalAlignmentType  # value = <InternalAlignmentType.HyperbolaPositiveMinorX: 14>
+)
+HyperbolaPositiveMinorY: (
+    InternalAlignmentType  # value = <InternalAlignmentType.HyperbolaPositiveMinorY: 15>
+)
+IterationLevel: DebugMode  # value = <DebugMode.IterationLevel: 2>
+LevenbergMarquardt: Algorithm  # value = <Algorithm.LevenbergMarquardt: 1>
+Minimal: DebugMode  # value = <DebugMode.Minimal: 1>
+NoDebug: DebugMode  # value = <DebugMode.NoDebug: 0>
+Success: SolveStatus  # value = <SolveStatus.Success: 0>
+SuccessfulSolutionInvalid: SolveStatus  # value = <SolveStatus.SuccessfulSolutionInvalid: 3>

@@ -5,7 +5,9 @@ from planegcs import SketchSolver, SolveStatus
 
 
 def _fixed_point(solver: SketchSolver, x: float, y: float) -> int:
-    return solver.add_point_from_params(solver.add_param(x, fixed=True), solver.add_param(y, fixed=True))
+    return solver.add_point_from_params(
+        solver.add_param(x, fixed=True), solver.add_param(y, fixed=True)
+    )
 
 
 def test_soft_goal_yields_to_hard_constraint():
@@ -21,4 +23,3 @@ def test_soft_goal_yields_to_hard_constraint():
     x, y = solver.get_point(p)
     assert abs(x - 3.0) < 1e-6
     assert abs(y) < 1e-9
-

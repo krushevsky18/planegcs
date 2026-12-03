@@ -415,7 +415,7 @@ wheels = [
 
 [[package]]
 name = "planegcs"
-version = "0.9.4"
+version = "0.9.6.post1"
 source = { editable = "." }
 
 [package.optional-dependencies]
