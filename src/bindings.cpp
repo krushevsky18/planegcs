@@ -472,6 +472,10 @@ PYBIND11_MODULE(_planegcs, m) {
              py::arg("rd1_id"), py::arg("rd2_id"),
              py::arg("internal") = false, py::arg("driving") = true,
              "Tangent circumference constraint.")
+        .def("set_soft", &SketchSolver::set_soft, py::arg("tag"), py::arg("weight") = 1.0,
+             "Make the constraints with the given tag soft goals of the given weight: "
+             "solve() meets every other constraint exactly and the soft ones as "
+             "nearly as it can (FreeCAD's drag mode).")
         .def("clear_by_tag", &SketchSolver::clear_by_tag, py::arg("tag"),
              "Clear all constraints with the given tag.")
         .def("constraint_error", &SketchSolver::constraint_error, py::arg("tag"),
