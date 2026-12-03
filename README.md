@@ -1,5 +1,14 @@
 # planegcs
 
+> **This is Aeon Studio's fork of [spookylukey/planegcs](https://github.com/spookylukey/planegcs).**
+> It adds one method, `SketchSolver.set_soft(tag, weight=1.0)`, which exposes
+> PlaneGCS's built-in soft constraints (FreeCAD's drag mode). It is proposed
+> upstream in [spookylukey/planegcs#6](https://github.com/spookylukey/planegcs/issues/6);
+> once a release there includes it, Aeon Studio goes back to the official
+> package. Wheels for this fork are attached to its
+> [GitHub releases](https://github.com/krushevsky18/planegcs/releases), and the
+> full source of every change is in this repository (LGPL 2.1 or later).
+
 Python bindings for FreeCAD's PlaneGCS 2D geometric constraint solver.
 
 This project extracts the constraint solver system from

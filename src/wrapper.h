@@ -1080,6 +1080,7 @@ public:
     }
 
     // Clear constraints by tag
+    void set_soft(int tag, double weight) { system_.setConstraintSoft(tag, weight); }
     void clear_by_tag(int tag) {
         system_.clearByTag(tag);
     }

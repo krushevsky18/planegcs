@@ -264,6 +264,7 @@ public:
 
     void clear();
     void clearByTag(int tagId);
+    void setConstraintSoft(int tagId, double weight);
 
     int addConstraint(Constraint* constr);
     void removeConstraint(Constraint* constr);

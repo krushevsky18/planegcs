@@ -560,6 +560,17 @@ void System::clearByTag(int tagId)
     }
 }
 
+void System::setConstraintSoft(int tagId, double weight)
+{
+    for (const auto& constr : clist) {
+        if (constr->getTag() == tagId) {
+            constr->setTag(-tagId);
+            constr->rescale(weight);
+        }
+    }
+    isInit = false;
+}
+
 int System::addConstraint(Constraint* constr)
 {
     isInit = false;
