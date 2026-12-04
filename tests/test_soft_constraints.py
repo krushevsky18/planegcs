@@ -44,3 +44,23 @@ def test_conflicting_goals_on_a_reduced_part_meet_halfway():
     assert abs(ay - by) < 1e-9
     # The heavier cursor goal wins almost all the way.
     assert 5.99 < by <= 6.0
+
+
+def test_a_soft_goal_can_be_weighted_again():
+    """set_soft on a goal that is already soft changes its weight. Aeon
+    reweights its holds between solves (least total distance); a second
+    call used to find nothing, since a soft goal keeps its tag negated."""
+    solver = SketchSolver()
+    a = solver.add_point(0.0, 5.2)
+    solver.coordinate_x(a, solver.add_param(0.0, fixed=True))
+    low = solver.coordinate_y(a, solver.add_param(5.0, fixed=True))
+    high = solver.coordinate_y(a, solver.add_param(6.0, fixed=True))
+    solver.set_soft(low, 1.0)
+    solver.set_soft(high, 1.0)
+    assert solver.solve() == SolveStatus.Success
+    assert abs(solver.get_point(a)[1] - 5.5) < 1e-6
+    # The scale multiplies the error, so the cost goes as its square: 3 to 1
+    # in scale is 9 to 1 in weight.
+    solver.set_soft(low, 3.0)
+    assert solver.solve() == SolveStatus.Success
+    assert abs(solver.get_point(a)[1] - 5.1) < 1e-6
