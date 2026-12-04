@@ -1,4 +1,5 @@
 #include <pybind11/pybind11.h>
+#include <pybind11/numpy.h>
 #include <pybind11/stl.h>
 #include "wrapper.h"
 
@@ -219,6 +220,25 @@ PYBIND11_MODULE(_planegcs, m) {
         .def("solve", &SketchSolver::solve,
              py::arg("algorithm") = GCS::DogLeg,
              "Solve the system. Returns SolveStatus.")
+        .def("linearize", [](SketchSolver& self) {
+                 auto lin = self.linearize();
+                 const py::ssize_t m = static_cast<py::ssize_t>(lin.tags.size());
+                 const py::ssize_t n = static_cast<py::ssize_t>(lin.params.size());
+                 py::array_t<double> jac({m, n});
+                 std::copy(lin.jac.begin(), lin.jac.end(), jac.mutable_data());
+                 return py::make_tuple(
+                     py::array_t<int>(n, lin.params.data()),
+                     py::array_t<int>(m, lin.tags.data()),
+                     py::array_t<double>(m, lin.errors.data()),
+                     jac,
+                     py::array_t<double>(n, lin.values.data()));
+             },
+             "The driving constraints linearized at the current parameter values: "
+             "(param_ids, tags, errors, jacobian, values). Rows are constraints, columns "
+             "the unknown (non-fixed) parameters, whose values come last. For callers "
+             "that run their own optimizer.")
+        .def("set_params", &SketchSolver::set_params, py::arg("param_ids"), py::arg("values"),
+             "Set many parameters at once.")
         .def("dof", &SketchSolver::dof,
              "Return degrees of freedom after running diagnosis. 0 = fully constrained, >0 = under-constrained.")
         .def("diagnose", &SketchSolver::diagnose,

@@ -475,6 +475,38 @@ public:
         return static_cast<GCS::SolveStatus>(status);
     }
 
+    // ── Linearization (for callers that run their own optimizer) ─────
+    struct Linearization {
+        std::vector<int> params;     // ids of the unknown (non-fixed) params, the columns
+        std::vector<int> tags;       // one per driving constraint, the rows
+        std::vector<double> errors;  // each constraint's error
+        std::vector<double> jac;     // row-major, tags.size() x params.size()
+        std::vector<double> values;  // each unknown param's current value
+    };
+
+    void set_params(const std::vector<int>& ids, const std::vector<double>& values) {
+        if (ids.size() != values.size()) {
+            throw std::invalid_argument("set_params: ids and values differ in length");
+        }
+        for (std::size_t i = 0; i < ids.size(); ++i) {
+            params_[param_index_.at(ids[i])] = values[i];
+        }
+    }
+
+    Linearization linearize() {
+        Linearization out;
+        GCS::VEC_pD unknowns;
+        for (auto& [id, idx] : param_index_) {
+            if (!is_param_fixed(id)) {
+                out.params.push_back(id);
+                out.values.push_back(params_[idx]);
+                unknowns.push_back(params_.ptr(idx));
+            }
+        }
+        system_.linearize(unknowns, out.tags, out.errors, out.jac);
+        return out;
+    }
+
     void apply_solution() {
         system_.applySolution();
     }

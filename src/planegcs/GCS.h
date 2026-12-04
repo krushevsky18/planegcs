@@ -265,6 +265,15 @@ public:
     void clear();
     void clearByTag(int tagId);
     void setConstraintSoft(int tagId, double weight);
+    /// Every driving constraint's tag, error and gradient over *unknowns*
+    /// at the current parameter values. `jac` is row-major,
+    /// tags.size() x unknowns.size().
+    void linearize(
+        const VEC_pD& unknowns,
+        std::vector<int>& tags,
+        std::vector<double>& errors,
+        std::vector<double>& jac
+    );
 
     int addConstraint(Constraint* constr);
     void removeConstraint(Constraint* constr);

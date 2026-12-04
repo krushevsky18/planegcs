@@ -574,6 +574,39 @@ void System::setConstraintSoft(int tagId, double weight)
     isInit = false;
 }
 
+void System::linearize(
+    const VEC_pD& unknowns,
+    std::vector<int>& tags,
+    std::vector<double>& errors,
+    std::vector<double>& jac
+)
+{
+    std::map<double*, std::size_t> column;
+    for (std::size_t i = 0; i < unknowns.size(); ++i) {
+        column[unknowns[i]] = i;
+    }
+    const std::size_t n = unknowns.size();
+    tags.clear();
+    errors.clear();
+    jac.clear();
+    for (const auto& constr : clist) {
+        if (!constr->isDriving()) {
+            continue;
+        }
+        constr->revertParams();
+        tags.push_back(constr->getTag());
+        errors.push_back(constr->error());
+        const std::size_t row = jac.size();
+        jac.resize(row + n, 0.0);
+        for (double* param : constr->params()) {
+            auto it = column.find(param);
+            if (it != column.end() && jac[row + it->second] == 0.0) {
+                jac[row + it->second] = constr->grad(param);
+            }
+        }
+    }
+}
+
 int System::addConstraint(Constraint* constr)
 {
     isInit = false;
