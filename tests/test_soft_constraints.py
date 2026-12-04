@@ -23,3 +23,24 @@ def test_soft_goal_yields_to_hard_constraint():
     x, y = solver.get_point(p)
     assert abs(x - 3.0) < 1e-6
     assert abs(y) < 1e-9
+
+
+def test_conflicting_goals_on_a_reduced_part_meet_halfway():
+    """Two points tied by an equality that the solver reduces away, each
+    pulled softly to a different height: no hard constraint is left in that
+    part, so the weighted least-squares minimum is the answer (not a
+    failure). Found when a drag's soft hold and its soft cursor pulled the
+    two ends of a horizontal line apart and nothing moved."""
+    solver = SketchSolver()
+    a = solver.add_point(0.0, 5.0)
+    b = solver.add_point(8.0, 5.0)
+    solver.horizontal_points(a, b)
+    hold = solver.coordinate_y(a, solver.add_param(5.0, fixed=True))
+    cursor = solver.coordinate_y(b, solver.add_param(6.0, fixed=True))
+    solver.set_soft(hold, 1.0)
+    solver.set_soft(cursor, 1000.0)
+    assert solver.solve() == SolveStatus.Success
+    (_ax, ay), (_bx, by) = solver.get_point(a), solver.get_point(b)
+    assert abs(ay - by) < 1e-9
+    # The heavier cursor goal wins almost all the way.
+    assert 5.99 < by <= 6.0
