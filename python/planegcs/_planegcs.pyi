@@ -7,6 +7,9 @@ from __future__ import annotations
 import collections.abc
 import typing
 
+import numpy
+import numpy.typing
+
 __all__: list[str] = [
     "Algorithm",
     "BFGS",
@@ -1024,6 +1027,18 @@ class SketchSolver:
         """
         Add line-to-line angle constraint.
         """
+    def linearize(
+        self,
+    ) -> tuple[
+        numpy.typing.NDArray[numpy.int32],
+        numpy.typing.NDArray[numpy.int32],
+        numpy.typing.NDArray[numpy.float64],
+        numpy.typing.NDArray[numpy.float64],
+        numpy.typing.NDArray[numpy.float64],
+    ]:
+        """
+        The driving constraints linearized at the current parameter values: (param_ids, tags, errors, jacobian, values). Rows are constraints, columns the unknown (non-fixed) parameters, whose values come last. For callers that run their own optimizer.
+        """
     def midpoint_on_line(
         self,
         l1_id: typing.SupportsInt | typing.SupportsIndex,
@@ -1207,10 +1222,6 @@ class SketchSolver:
     ) -> None:
         """
         Set whether a parameter is fixed.
-        """
-    def linearize(self) -> tuple[typing.Any, typing.Any, typing.Any, typing.Any, typing.Any]:
-        """
-        The driving constraints linearized at the current parameter values: (param_ids, tags, errors, jacobian, values), as numpy arrays. Rows are constraints, columns the unknown (non-fixed) parameters, whose values come last. For callers that run their own optimizer.
         """
     def set_params(
         self,
