@@ -21,6 +21,9 @@ classifiers = [
     "Topic :: Scientific/Engineering",
 ]
 
+# linearize() returns numpy arrays.
+dependencies = ["numpy>=1.26"]
+
 [project.optional-dependencies]
 graphics = ["Pillow>=10.0"]
 
