@@ -49,6 +49,7 @@
 #endif
 
 #include <algorithm>
+#include <cmath>
 #include <future>
 #include <iostream>
 #include <limits>
@@ -1913,7 +1914,18 @@ int System::solve(bool isFine, Algorithm alg, bool isRedundantsolving)
             res = std::max(res, solve(subSystems[cid], isFine, alg, isRedundantsolving));
         }
         else if (subSystemsAux[cid]) {
-            res = std::max(res, solve(subSystemsAux[cid], isFine, alg, isRedundantsolving));
+            int auxRes = solve(subSystemsAux[cid], isFine, alg, isRedundantsolving);
+            // A part that holds soft goals only (its hard constraints were
+            // all reduced away by equality substitution) has nothing it must
+            // meet exactly: its least-squares minimum is the answer, even
+            // when the goals conflict and so cannot all be met.
+            const bool softOnly = std::ranges::all_of(clists[cid], [](auto constr) {
+                return constr->getTag() < 0;
+            });
+            if (auxRes != Success && softOnly) {
+                auxRes = std::isfinite(subSystemsAux[cid]->error()) ? Success : Failed;
+            }
+            res = std::max(res, auxRes);
         }
     }
     if (res == Success) {
