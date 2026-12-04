@@ -1208,6 +1208,18 @@ class SketchSolver:
         """
         Set whether a parameter is fixed.
         """
+    def linearize(self) -> tuple[typing.Any, typing.Any, typing.Any, typing.Any, typing.Any]:
+        """
+        The driving constraints linearized at the current parameter values: (param_ids, tags, errors, jacobian, values), as numpy arrays. Rows are constraints, columns the unknown (non-fixed) parameters, whose values come last. For callers that run their own optimizer.
+        """
+    def set_params(
+        self,
+        param_ids: collections.abc.Sequence[typing.SupportsInt | typing.SupportsIndex],
+        values: collections.abc.Sequence[typing.SupportsFloat | typing.SupportsIndex],
+    ) -> None:
+        """
+        Set many parameters at once.
+        """
     def set_soft(
         self,
         tag: typing.SupportsInt | typing.SupportsIndex,
