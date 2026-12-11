@@ -274,6 +274,11 @@ PYBIND11_MODULE(_planegcs, m) {
              py::arg("pt_id"), py::arg("line_id"), py::arg("distance_id"),
              py::arg("driving") = true,
              "Add point-to-line distance constraint.")
+        .def("p2l_signed_distance", &SketchSolver::p2l_signed_distance,
+             py::arg("pt_id"), py::arg("line_id"), py::arg("distance_id"),
+             py::arg("driving") = true,
+             "Add point-to-line distance constraint with a side: positive on the "
+             "left of the line seen from its first point to its second.")
         .def("point_on_line", &SketchSolver::point_on_line,
              py::arg("pt_id"), py::arg("line_id"), py::arg("driving") = true,
              "Constrain point to lie on line.")

@@ -1271,6 +1271,20 @@ class Sketch:
         d = self.add_param(distance, fixed=True)
         return self.p2l_distance(pt_id, line_id, d, driving=driving)
 
+    def p2l_signed_distance(
+        self, pt_id: PointId, line_id: LineId, distance_id: ParamId, *, driving: bool = True
+    ) -> ConstraintTag:
+        """Constrain the signed distance of a point from a line using a parameter.
+
+        The distance is positive on the left of the line seen from its first
+        point to its second, negative on the right. Unlike :meth:`p2l_distance`,
+        the point's mirror image across the line does not meet it.
+        """
+        self._mark_driven(distance_id, driving)
+        return ConstraintTag(
+            self._solver.p2l_signed_distance(pt_id, line_id, distance_id, driving)
+        )
+
     def point_on_line(
         self, pt_id: PointId, line_id: LineId, *, driving: bool = True
     ) -> ConstraintTag:

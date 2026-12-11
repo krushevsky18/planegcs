@@ -965,6 +965,125 @@ double ConstraintP2LDistance::maxStep(MAP_pD_D& dir, double lim)
 
 
 // --------------------------------------------------------
+// P2LSignedDistance
+ConstraintP2LSignedDistance::ConstraintP2LSignedDistance(Point& p, Line& l, double* d)
+{
+    pvec.push_back(p.x);
+    pvec.push_back(p.y);
+    pvec.push_back(l.p1.x);
+    pvec.push_back(l.p1.y);
+    pvec.push_back(l.p2.x);
+    pvec.push_back(l.p2.y);
+    pvec.push_back(d);
+    origpvec = pvec;
+    rescale();
+}
+
+ConstraintType ConstraintP2LSignedDistance::getTypeId()
+{
+    return P2LSignedDistance;
+}
+
+double ConstraintP2LSignedDistance::error()
+{
+    double x0 = *p0x(), x1 = *p1x(), x2 = *p2x();
+    double y0 = *p0y(), y1 = *p1y(), y2 = *p2y();
+    double dist = *distance();
+    double dx = x2 - x1;
+    double dy = y2 - y1;
+    double d = sqrt(dx * dx + dy * dy);  // line length
+    double area = -x0 * dy + y0 * dx + x1 * y2 - x2 * y1;
+    return scale * (area / d - dist);
+}
+
+double ConstraintP2LSignedDistance::grad(double* param)
+{
+    double deriv = 0.;
+
+    if (param == p0x() || param == p0y() || param == p1x() || param == p1y() || param == p2x()
+        || param == p2y()) {
+        double x0 = *p0x(), x1 = *p1x(), x2 = *p2x();
+        double y0 = *p0y(), y1 = *p1y(), y2 = *p2y();
+        double dx = x2 - x1;
+        double dy = y2 - y1;
+        double d2 = dx * dx + dy * dy;
+        double d = sqrt(d2);
+        double area = -x0 * dy + y0 * dx + x1 * y2 - x2 * y1;
+        if (param == p0x()) {
+            deriv += (y1 - y2) / d;
+        }
+        if (param == p0y()) {
+            deriv += (x2 - x1) / d;
+        }
+        if (param == p1x()) {
+            deriv += ((y2 - y0) * d + (dx / d) * area) / d2;
+        }
+        if (param == p1y()) {
+            deriv += ((x0 - x2) * d + (dy / d) * area) / d2;
+        }
+        if (param == p2x()) {
+            deriv += ((y0 - y1) * d - (dx / d) * area) / d2;
+        }
+        if (param == p2y()) {
+            deriv += ((x1 - x0) * d - (dy / d) * area) / d2;
+        }
+    }
+    if (param == distance()) {
+        deriv += -1;
+    }
+
+    return scale * deriv;
+}
+
+double ConstraintP2LSignedDistance::maxStep(MAP_pD_D& dir, double lim)
+{
+    // Restrict the area change in a step, as P2LDistance does.
+    MAP_pD_D::iterator it;
+    double darea = 0.;
+    double x0 = *p0x(), x1 = *p1x(), x2 = *p2x();
+    double y0 = *p0y(), y1 = *p1y(), y2 = *p2y();
+    it = dir.find(p0x());
+    if (it != dir.end()) {
+        darea += (y1 - y2) * it->second;
+    }
+    it = dir.find(p0y());
+    if (it != dir.end()) {
+        darea += (x2 - x1) * it->second;
+    }
+    it = dir.find(p1x());
+    if (it != dir.end()) {
+        darea += (y2 - y0) * it->second;
+    }
+    it = dir.find(p1y());
+    if (it != dir.end()) {
+        darea += (x0 - x2) * it->second;
+    }
+    it = dir.find(p2x());
+    if (it != dir.end()) {
+        darea += (y0 - y1) * it->second;
+    }
+    it = dir.find(p2y());
+    if (it != dir.end()) {
+        darea += (x1 - x0) * it->second;
+    }
+
+    darea = std::abs(darea);
+    if (darea > 0.) {
+        double dx = x2 - x1;
+        double dy = y2 - y1;
+        double area = 0.3 * std::abs(*distance()) * sqrt(dx * dx + dy * dy);
+        if (darea > area) {
+            area = std::max(area, 0.3 * std::abs(-x0 * dy + y0 * dx + x1 * y2 - x2 * y1));
+            if (darea > area) {
+                lim = std::min(lim, area / darea);
+            }
+        }
+    }
+    return lim;
+}
+
+
+// --------------------------------------------------------
 // PointOnLine
 ConstraintPointOnLine::ConstraintPointOnLine(Point& p, Line& l)
 {

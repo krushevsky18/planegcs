@@ -85,6 +85,7 @@ enum ConstraintType
     AngleViaPointAndTwoParams = 34,
     AngleViaTwoPoints = 35,
     ArcLength = 36,
+    P2LSignedDistance = 37,
 };
 
 enum InternalAlignmentType
@@ -531,6 +532,55 @@ public:
     double grad(double*) override;
     double maxStep(MAP_pD_D& dir, double lim = 1.) override;
     double abs(double darea);
+};
+
+// P2LSignedDistance
+// The distance of a point from a line WITH its side: positive on the left
+// of the line seen from p1 to p2 (the signed area over the length). The
+// point's mirror image across the line does not meet it, so a point held
+// off a line stays on its side however the line is moved.
+class ConstraintP2LSignedDistance: public Constraint
+{
+private:
+    double* p0x()
+    {
+        return pvec[0];
+    }
+    double* p0y()
+    {
+        return pvec[1];
+    }
+    double* p1x()
+    {
+        return pvec[2];
+    }
+    double* p1y()
+    {
+        return pvec[3];
+    }
+    double* p2x()
+    {
+        return pvec[4];
+    }
+    double* p2y()
+    {
+        return pvec[5];
+    }
+    double* distance()
+    {
+        return pvec[6];
+    }
+
+public:
+    ConstraintP2LSignedDistance(Point& p, Line& l, double* d);
+#ifdef _GCS_EXTRACT_SOLVER_SUBSYSTEM_
+    ConstraintP2LSignedDistance()
+    {}
+#endif
+    ConstraintType getTypeId() override;
+    double error() override;
+    double grad(double*) override;
+    double maxStep(MAP_pD_D& dir, double lim = 1.) override;
 };
 
 // PointOnLine
