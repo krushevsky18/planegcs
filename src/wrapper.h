@@ -628,6 +628,13 @@ public:
         return tag;
     }
 
+    int p2l_signed_distance(int pt_id, int line_id, int distance_id, bool driving = true) {
+        int tag = next_constraint_tag_++;
+        system_.addConstraintP2LSignedDistance(
+            points_.at(pt_id), lines_.at(line_id), param_ptr(distance_id), tag, driving);
+        return tag;
+    }
+
     int point_on_line(int pt_id, int line_id, bool driving = true) {
         int tag = next_constraint_tag_++;
         system_.addConstraintPointOnLine(

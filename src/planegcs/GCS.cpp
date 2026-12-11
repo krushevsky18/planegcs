@@ -708,6 +708,14 @@ int System::addConstraintP2LDistance(Point& p, Line& l, double* distance, int ta
     return addConstraint(constr);
 }
 
+int System::addConstraintP2LSignedDistance(Point& p, Line& l, double* distance, int tagId, bool driving)
+{
+    Constraint* constr = new ConstraintP2LSignedDistance(p, l, distance);
+    constr->setTag(tagId);
+    constr->setDriving(driving);
+    return addConstraint(constr);
+}
+
 int System::addConstraintPointOnLine(Point& p, Line& l, int tagId, bool driving)
 {
     Constraint* constr = new ConstraintPointOnLine(p, l);

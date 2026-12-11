@@ -1078,6 +1078,16 @@ class SketchSolver:
         """
         Add point-to-line distance constraint.
         """
+    def p2l_signed_distance(
+        self,
+        pt_id: typing.SupportsInt | typing.SupportsIndex,
+        line_id: typing.SupportsInt | typing.SupportsIndex,
+        distance_id: typing.SupportsInt | typing.SupportsIndex,
+        driving: bool = True,
+    ) -> int:
+        """
+        Add point-to-line distance constraint with a side: positive on the left of the line seen from its first point to its second.
+        """
     def p2p_angle(
         self,
         pt1_id: typing.SupportsInt | typing.SupportsIndex,

@@ -2,6 +2,8 @@
 
 import math
 
+import pytest
+
 from planegcs import Sketch, SketchSolver, SolveStatus
 
 
@@ -180,6 +182,48 @@ def test_l2l_angle():
     pt4 = s.get_point(p4)
     # l2 from origin at 45 degrees should have equal x and y
     assert abs(pt4[0] - pt4[1]) < 1e-3
+
+
+@pytest.mark.parametrize("start_y", [6.0, 0.5, 0.0, -0.5, -6.0])
+@pytest.mark.parametrize("distance", [2.0, -2.0, 0.0])
+def test_p2l_signed_distance_keeps_its_side(start_y, distance):
+    """The signed distance is met on one side only: positive on the left of
+    the line seen from its first point to its second, wherever the point
+    starts (its mirror image across the line meets ``p2l_distance`` too)."""
+    s = Sketch()
+    line = s.add_line(s.add_fixed_point(0, 0), s.add_fixed_point(10, 0))
+    pt = s.add_point(5, start_y)
+    s.p2l_signed_distance(pt, line, s.add_fixed_param(distance))
+    s.coordinate_x(pt, s.add_fixed_param(5.0))
+
+    assert s.solve() == SolveStatus.Success
+    assert s.get_point(pt)[1] == pytest.approx(distance, abs=1e-8)
+
+
+def test_p2l_signed_distance_follows_the_line_round():
+    """Reversing the line reverses the side."""
+    s = Sketch()
+    line = s.add_line(s.add_fixed_point(10, 0), s.add_fixed_point(0, 0))
+    pt = s.add_point(5, 3)
+    s.p2l_signed_distance(pt, line, s.add_fixed_param(2.0))
+    s.coordinate_x(pt, s.add_fixed_param(5.0))
+
+    assert s.solve() == SolveStatus.Success
+    assert s.get_point(pt)[1] == pytest.approx(-2.0, abs=1e-8)
+
+
+def test_p2l_signed_distance_moves_the_line():
+    """A free line is carried to its side of a fixed point."""
+    s = Sketch()
+    a, b = s.add_point(0, 1), s.add_point(10, 1)
+    line = s.add_line(a, b)
+    s.horizontal(line)
+    pt = s.add_fixed_point(5, 0)
+    s.p2l_signed_distance(pt, line, s.add_fixed_param(2.0))
+
+    assert s.solve() == SolveStatus.Success
+    assert s.get_point(a)[1] == pytest.approx(-2.0, abs=1e-8)
+    assert s.get_point(b)[1] == pytest.approx(-2.0, abs=1e-8)
 
 
 def test_p2l_distance():
